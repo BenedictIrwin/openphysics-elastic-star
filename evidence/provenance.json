@@ -1,0 +1,18 @@
+{
+  "exact_learning": {
+    "version": "1.48.0",
+    "revision": "cc42df4c0958f062169ead5c3248758d6c3cddee",
+    "tree_git_oid": "ac259eaceb6cb7fe0ce83288b023f0038fd31233",
+    "verified_source_files": 38
+  },
+  "official_problem": {
+    "dataset": "OpenPhysics-Bench/openphysics-bench",
+    "revision": "90e6a6c0e595e4e8cb59c2e56ba37af9d165b251",
+    "folder": "tasks/elastic-star-compactness",
+    "sha256": {
+      "tests/check.py": "7c4cfc21fe1beca8c2124dfbf4f50e3c196f6e3c9f75a462bcec58869e40f011",
+      "tests/files/solver.py": "15cd68e737b3d8f885a63d4e730a193258f349f118a11cebcf8dc55dcda5247b",
+      "environment/task/task.md": "5f5fa38928ac2a88edc3bcc0acdfff294951b59dcb696a2c01b0b84351c445ab"
+    }
+  }
+}
