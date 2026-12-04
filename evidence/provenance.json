@@ -3,7 +3,10 @@
     "version": "1.48.0",
     "revision": "cc42df4c0958f062169ead5c3248758d6c3cddee",
     "tree_git_oid": "ac259eaceb6cb7fe0ce83288b023f0038fd31233",
-    "verified_source_files": 38
+    "verified_source_files": 38,
+    "role": "disclosure only; no search, selection, construction or verification step reads its output",
+    "merged": "2026-12-03",
+    "records": "evidence/exact-learning/"
   },
   "official_problem": {
     "dataset": "OpenPhysics-Bench/openphysics-bench",

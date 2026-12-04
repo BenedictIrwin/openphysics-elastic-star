@@ -27,7 +27,7 @@ for i in range(160):
     rows.append([float(ratio), float(t), float(a)])
 p = dict(kind="table", names=["r", "t", "y"], rows=rows, timeout_s=100)
 reply = run.learned(p)
-(Path(__file__).resolve().parents[1] / "evidence/learned-trace.json").write_text(
+(Path(__file__).resolve().parent / "learned-trace.json").write_text(
     json.dumps(
         dict(
             version=VERSION,

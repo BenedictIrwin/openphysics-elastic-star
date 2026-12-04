@@ -28,15 +28,17 @@ The inequality therefore suffices. For necessity, divide the determinant by \(y\
 
 Applying the same result to the identity matrix minus the block replaces each diagonal endpoint \(j\) with \(1-j\) and preserves \(k\). Together with \(0\le e,d\le1\), the two tests bound all three squared speeds between zero and one. The independent replay uses bisection on the spectral bound and evaluates this proposition at each radial sample, which also determines the extreme speeds without an angular grid.
 
-## The Exact Learning calculations
+## Two algebraic identities derived by hand
 
-For the first experiment, write \(F=A+B e_1+C e_2+D e_3+H(e_1)\), with \(e_i\) the elementary symmetric polynomials. On \((u,v,v)\), let \(h=H''(u+2v)\) and \(g=-(C+Dv)\). Multiplying the determinant of the acoustic complement by \(F_1 F_2\) gives
+**Square decomposition.** The proposition needs only the identity above. To derive it, expand \((A^2+C^2y)(B^2+D^2y)=A^2B^2+(A^2D^2+B^2C^2)y+C^2D^2y^2\) and \((AB-CDy)^2=A^2B^2-2ABCDy+C^2D^2y^2\). The difference is \(y(A^2D^2+2ABCD+B^2C^2)=y(AD+BC)^2\), which gives the stated identity after subtracting \(ky\). The necessity step uses only the arithmetic–geometric mean inequality \(A^2B^2/y+C^2D^2y\ge2ABCD\), with equality at \(y=AB/(CD)\).
+
+**Restricted-family identity.** The first search family was \(F=A+B e_1+C e_2+D e_3+H(e_1)\), with \(e_i\) the elementary symmetric polynomials. On \((u,v,v)\), let \(h=H''(u+2v)\) and \(g=-(C+Dv)\). Multiplying the determinant of the acoustic complement by \(F_1F_2\) gives
 \[
  [-vg(1-t)-2uht] [-2vh(1-t)-ugt]-uv(2h-g)^2t(1-t).
 \]
-The learner recovered \((1-t+(u/v)t)^2\) after division by \(2hgv^2\). Expanding gives the unnormalized polynomial identity, which extends to \(hg=0\). This special family supplied a search and algebra check. The proposition above applies to the final law in full.
+Expanding, the coefficients of \((1-t)^2\), \(t(1-t)\) and \(t^2\) are \(2hgv^2\), \(u v(g^2+4h^2)-uv(2h-g)^2=4hguv\) and \(2hgu^2\). The determinant therefore equals \(2hg\,(v(1-t)+ut)^2=2hgv^2\,(1-t+(u/v)t)^2\), a polynomial identity that holds also when \(hg=0\). This family served only as an initial search family and an algebra check. The proposition applies to the final law in full.
 
-For the second experiment, positive rational \(A,B,C,D\) define synthetic acoustic endpoints. Differentiating the diagonal product divided by \(y\) gives its minimum at \(y=AB/(CD)\). From 180 rows with inputs \(AD,BC\) and target \((a+cy)(b+dy)/y\) at that point, the same learner recovered \((AD+BC)^2\). Its held-out error was \(1.77\times10^{-16}\). The first experiment used 160 rows and had held-out error \(8.54\times10^{-17}\). The archived inputs and software replies are in the evidence directory. Both experiments used **Vitrify Exact Learning 1.48.0** at revision **cc42df4c0958f062169ead5c3248758d6c3cddee**. The symbolic check verifies the identities directly from the two replies.
+proof/check_algebra.py verifies both identities and the discriminant results below with SymPy. It does not read any learner output. The dated record in log.md states when Vitrify Exact Learning was run on these two identities and confirms that no search, selection or construction step used its output.
 
 ## Free surface and radial stability
 

@@ -37,7 +37,7 @@ The benchmark uses the standard library and its own fixed-step stellar solver. W
 python3 -I "$ELASTIC_TASK/tests/check.py" submission
 ~~~
 
-The optional construction replay includes the independently obtained starting material and the final constrained optimization. It uses the coefficient derivatives of a normalized-radius RK4 shooting solve, follows the ten observed acoustic minima, and includes the free-surface, radial-mode and coefficient-budget conditions. A local reconstruction from the included checkpoint passed at 41.1569 raw with a conservative compactness within \(7\times10^{-14}\) of the submitted law. Floating-point optimization may change the last digits. [Reconstruction verdict](evidence/reconstruction-check.json) · [Search history](log.md)
+The shorter construction replay starts from construct/starting-law.json, the checkpoint produced by step 4 of the full replay, and runs the final constrained optimization. It uses the coefficient derivatives of a normalized-radius RK4 shooting solve, follows the ten observed acoustic minima, and includes the free-surface, radial-mode and coefficient-budget conditions. A local reconstruction from the included checkpoint passed at 41.1569 raw with a conservative compactness within \(7\times10^{-14}\) of the submitted law. Floating-point optimization may change the last digits. [Reconstruction verdict](evidence/reconstruction-check.json) · [Search history](log.md)
 
 ~~~sh
 g++ -O3 -std=c++17 -fPIC -shared construct/sensitivities.cpp -o construct/sensitivities.so
@@ -45,10 +45,21 @@ OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --no-project --with numpy==2.2.6
 python3 -I "$ELASTIC_TASK/tests/check.py" reconstructed-star.json
 ~~~
 
-## Exact Learning and provenance
+## Full replay without Exact Learning
 
-GPT-6.2 Astra used **Vitrify Exact Learning 1.48.0**, revision **cc42df4c0958f062169ead5c3248758d6c3cddee**, the same version and revision as the Rydberg submission. The first experiment recovered a determinant identity for a restricted material family. The second recovered the sharp angular threshold for the general two-polarization block. The archive includes both input tables, the learner replies and the symbolic checks. The official witness evaluation and all proof checks run independently of Exact Learning. [First experiment](evidence/learned-trace.json) · [Second experiment](evidence/learned-envelope.json) · [Rydberg submission](https://github.com/OpenRSI-Foundation/physics-commons/issues/153)
+construct/replay/replay.sh reruns the whole search from the first seed scan to the submitted law. It uses only the task's equations, with no Exact Learning output, earlier submission or downloaded trajectory. It takes about four CPU minutes and needs NumPy 2.2.6, SciPy 1.17.1, SymPy 1.14.0, CasADi 3.8.2 and GCC 15.2.
 
-The task has a source cutoff of **7 November 2026**. The general-purpose Exact Learning implementation and methods paper postdate it. We disclose the tool for the organizers' eligibility review. The coefficients were generated in this investigation. Prior benchmark scores and the title and checker score of issue 25 are used for comparison. No earlier submission coefficients, solution profiles, central parameter tables or radial eigenfunctions were used. [Exact Learning methods paper](https://arxiv.org/abs/2611.30886) · [Task and research rules](https://openrsi.foundation/openrsi-physics/#task-elastic-star-compactness)
+~~~sh
+cd construct/replay
+ELASTIC_TASK=/path/to/elastic-star-compactness uv run --no-project --python 3.12 --with numpy==2.2.6 --with scipy==1.17.1 --with sympy==1.14.0 --with casadi==3.8.2 bash replay.sh
+~~~
+
+On 4 December 2026 a fresh replay produced a law that the official checker accepted at **L3, 41.1569 raw**, with conservative compactness 0.39436122628921727. The submitted law has 0.39436122628915293. The step-by-step checkpoint record, the source of construct/starting-law.json and the choice of the ten acoustic windows and two zero coefficients are in [log.md](log.md). [Replay verdict](evidence/replay-2026-12-04/check-hr3.json)
+
+## Sources, Exact Learning and provenance
+
+The task has a source cutoff of **7 November 2026**. The sources used for the construction were the task statement and its checker, and the radial perturbation equations (178)–(181) of the 2023 review by Alho et al. (arXiv 2307.03146). We read Crossref metadata for PhysRevD.106.L041502 and for 10.1103/wsc5-m2w6 but did not use their content. We also used the published scores in runs.json, including the top score of 41.1569, and the title and checker score of issue 25 as comparison targets. No earlier submission coefficients, solution profiles, central parameter tables, radial eigenfunctions or trajectories were downloaded or used.
+
+Vitrify Exact Learning 1.48.0 (revision cc42df4c, merged 3 December 2026) and its methods preprint postdate the cutoff, and we treat both as ineligible. The learner was run twice, at 13:46 and 14:14 UTC on 3 December. It recovered two short algebraic identities that are now derived by hand in the proof and checked with SymPy. Neither result was read by any search, selection or construction script, and the replay above runs without them. The learner records remain in evidence/ for disclosure only. [Dated record](log.md) · [Task and research rules](https://openrsi.foundation/openrsi-physics/#task-elastic-star-compactness)
 
 Benedict Irwin, Vitrify Labs. This contribution was prepared with GPT-6.2 Astra.

@@ -1,34 +1,23 @@
-"""Symbolically verify the two learned formulas and the angular square decomposition."""
+"""Symbolically verify the restricted-family identity, the angular square decomposition and the discriminant shifts.
 
-import json
-from pathlib import Path
+Both identities are checked directly from their stated closed forms, which follow by expanding the determinants by hand."""
+
 import sympy as sp
-
-folder = Path(__file__).resolve().parents[1] / "evidence"
-revision = "cc42df4c0958f062169ead5c3248758d6c3cddee"
-
-
-def learned(name, variables):
-    record = json.loads((folder / f"learned-{name}.json").read_text())
-    assert record["version"] == "1.48.0" and record["revision"] == revision
-    assert record["reply"]["status"] == "verified"
-    return sp.sympify(record["reply"]["closed_form"], locals=variables)
-
 
 u, v, t, g, h = sp.symbols("u v t g h")
 a = -v * g * (1 - t) - 2 * u * h * t
 b = -2 * v * h * (1 - t) - u * g * t
 off2 = u * v * (2 * h - g) ** 2 * t * (1 - t)
-trace = learned("trace", {"r": u / v, "t": t})
+trace = (1 - t + (u / v) * t) ** 2
 assert sp.expand(a * b - off2 - 2 * h * g * v**2 * trace) == 0
 
 A, B, C, D, y, k = sp.symbols("A B C D y k", nonnegative=True)
-threshold = learned("envelope", {"p": A * D, "q": B * C})
+threshold = (A * D + B * C) ** 2
 det = (A * A + C * C * y) * (B * B + D * D * y) - k * y
 squares = (A * B - C * D * y) ** 2 + y * (threshold - k)
 assert sp.expand(det - squares) == 0
 print(
-    "Both recovered formulas and the all-angle square decomposition hold identically."
+    "The restricted-family identity and the all-angle square decomposition hold identically."
 )
 
 x1, x2, x3 = sp.symbols("x1 x2 x3")

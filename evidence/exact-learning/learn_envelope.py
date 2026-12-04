@@ -21,7 +21,7 @@ for i in range(180):
     rows.append([float(A * D), float(B * C), float(threshold)])
 payload = dict(kind="table", names=["p", "q", "k"], rows=rows, timeout_s=100)
 reply = run.learned(payload)
-out = Path(__file__).resolve().parents[1] / "evidence/learned-envelope.json"
+out = Path(__file__).resolve().parent / "learned-envelope.json"
 out.write_text(
     json.dumps(
         dict(
